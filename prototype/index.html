@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>通勤寫作練習</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #203047;
+      --muted: #6f7d91;
+      --paper: #fffdf8;
+      --cream: #f5efe3;
+      --accent: #d76a4d;
+      --accent-dark: #a94e39;
+      --line: #eadfce;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(145deg, #f6efe4, #e8f0ed);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", sans-serif;
+    }
+
+    main {
+      width: min(720px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 48px 0;
+    }
+
+    .eyebrow {
+      color: var(--accent-dark);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+    }
+
+    h1 {
+      margin: 10px 0 12px;
+      font-size: clamp(2rem, 8vw, 3.5rem);
+      line-height: 1.08;
+    }
+
+    .intro {
+      max-width: 560px;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.8;
+    }
+
+    .card {
+      margin-top: 28px;
+      padding: clamp(22px, 5vw, 36px);
+      background: rgba(255, 253, 248, 0.92);
+      border: 1px solid rgba(234, 223, 206, 0.9);
+      border-radius: 24px;
+      box-shadow: 0 18px 50px rgba(50, 65, 78, 0.1);
+    }
+
+    .card h2 { margin-top: 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow">PROTOTYPE 01 · 通勤時練習</div>
+    <h1>讓文章更有重點</h1>
+    <p class="intro">每天用一小段時間，讀一段文字、找出流水帳的地方，讓想法更清楚地被看見。</p>
+    <section class="card">
+      <h2>今天的寫作練習</h2>
+      <p>頁面骨架已準備好，下一步會放入第一段可以直接練習的內容。</p>
+    </section>
+  </main>
+</body>
+</html>
