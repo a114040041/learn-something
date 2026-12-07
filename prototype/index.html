@@ -153,6 +153,50 @@
       margin-bottom: 6px;
       color: var(--accent-dark);
     }
+
+    .progress {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 20px 0 28px;
+    }
+
+    .metric {
+      padding: 14px 10px;
+      background: #f9f4eb;
+      border-radius: 14px;
+      text-align: center;
+    }
+
+    .metric strong,
+    .metric span {
+      display: block;
+      color: var(--accent-dark);
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+
+    .metric small {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    .choose-button {
+      width: 100%;
+      margin-top: 12px;
+      color: var(--accent-dark);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    @media (max-width: 480px) {
+      main { padding: 30px 0; }
+      .progress { gap: 6px; }
+      .metric { padding: 12px 5px; }
+      .metric span { font-size: 1.1rem; }
+    }
   </style>
 </head>
 <body>
@@ -162,6 +206,11 @@
     <p class="intro">每天用一小段時間，讀一段文字、找出流水帳的地方，讓想法更清楚地被看見。</p>
     <section class="card" aria-labelledby="practice-title">
       <h2 id="practice-title">今天的 3 分鐘練習</h2>
+      <div class="progress" aria-label="今天的練習進度">
+        <div class="metric"><span id="practice-count">0 / 1</span><small>今天練了幾題</small></div>
+        <div class="metric"><span id="focus-count">0 / 1</span><small>找到文章重點</small></div>
+        <div class="metric"><span id="choice-count">0 / 1</span><small>選出喜歡版本</small></div>
+      </div>
       <div class="practice-meta">
         <span class="tag">看一段</span>
         <span class="tag">聽一次</span>
@@ -190,6 +239,17 @@
   <script>
     const sampleText = document.querySelector('#sample-text').textContent;
     const result = document.querySelector('#result');
+    const practiceCount = document.querySelector('#practice-count');
+    const focusCount = document.querySelector('#focus-count');
+    const choiceCount = document.querySelector('#choice-count');
+    let hasChosenFocus = false;
+    let hasChosenVersion = false;
+
+    function refreshProgress() {
+      focusCount.textContent = hasChosenFocus ? '1 / 1' : '0 / 1';
+      choiceCount.textContent = hasChosenVersion ? '1 / 1' : '0 / 1';
+      practiceCount.textContent = hasChosenVersion ? '1 / 1' : (hasChosenFocus ? '1 / 1' : '0 / 1');
+    }
 
     const versions = {
       focus: [
@@ -223,11 +283,21 @@
 
     document.querySelectorAll('[data-focus]').forEach((button) => {
       button.addEventListener('click', () => {
+        hasChosenFocus = true;
+        refreshProgress();
         const selected = versions[button.dataset.focus];
         result.innerHTML = '<p><strong>三種改寫版本</strong>：比較後，想想哪一種最像你想表達的重點。</p><div class="version-list">' +
-          selected.map((text, index) => '<article class="version"><strong>版本 ' + (index + 1) + '</strong>' + text + '</article>').join('') +
+          selected.map((text, index) => '<article class="version"><strong>版本 ' + (index + 1) + '</strong>' + text + '<button class="choose-button" type="button" data-version="' + (index + 1) + '">我選這個版本</button></article>').join('') +
           '</div>';
       });
+    });
+
+    result.addEventListener('click', (event) => {
+      if (!event.target.matches('[data-version]')) return;
+      hasChosenVersion = true;
+      refreshProgress();
+      event.target.textContent = '已記錄：我選這個版本';
+      event.target.setAttribute('aria-pressed', 'true');
     });
   </script>
 </body>
