@@ -62,6 +62,97 @@
     }
 
     .card h2 { margin-top: 0; }
+
+    .practice-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0;
+    }
+
+    .tag {
+      padding: 6px 10px;
+      color: var(--accent-dark);
+      background: #fff1e8;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .sample {
+      padding: 20px;
+      background: var(--cream);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      line-height: 1.85;
+    }
+
+    .button-row,
+    .choice-grid {
+      display: grid;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    button {
+      min-height: 46px;
+      padding: 10px 14px;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      font: inherit;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    button:hover,
+    button:focus-visible {
+      border-color: var(--accent);
+      outline: 3px solid rgba(215, 106, 77, 0.18);
+    }
+
+    .listen-button {
+      color: #fff;
+      background: var(--accent);
+      border-color: var(--accent);
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .prompt {
+      margin: 26px 0 0;
+      font-weight: 700;
+    }
+
+    #result {
+      margin-top: 22px;
+    }
+
+    .hint {
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .version-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .version {
+      padding: 16px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      line-height: 1.75;
+    }
+
+    .version strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--accent-dark);
+    }
   </style>
 </head>
 <body>
@@ -69,10 +160,75 @@
     <div class="eyebrow">PROTOTYPE 01 · 通勤時練習</div>
     <h1>讓文章更有重點</h1>
     <p class="intro">每天用一小段時間，讀一段文字、找出流水帳的地方，讓想法更清楚地被看見。</p>
-    <section class="card">
-      <h2>今天的寫作練習</h2>
-      <p>頁面骨架已準備好，下一步會放入第一段可以直接練習的內容。</p>
+    <section class="card" aria-labelledby="practice-title">
+      <h2 id="practice-title">今天的 3 分鐘練習</h2>
+      <div class="practice-meta">
+        <span class="tag">看一段</span>
+        <span class="tag">聽一次</span>
+        <span class="tag">選一個重點</span>
+      </div>
+
+      <p class="sample" id="sample-text">今天下班後，我在車站等車，順便打開手機看了一下文章。後來車子到了，我上車找了個位置，坐下來繼續看。到家之後，我覺得今天好像做了很多事，但又說不出自己完成了什麼。</p>
+
+      <div class="button-row">
+        <button class="listen-button" id="listen-button" type="button">🔊 聽這段文字</button>
+      </div>
+
+      <p class="prompt">你想讓讀者最先注意哪個重點？</p>
+      <div class="choice-grid" role="group" aria-label="選擇文章重點">
+        <button type="button" data-focus="focus">我如何重新找回專注</button>
+        <button type="button" data-focus="city">通勤時我觀察到的城市</button>
+        <button type="button" data-focus="small">我今天完成的一個小目標</button>
+      </div>
+
+      <div id="result" aria-live="polite">
+        <p class="hint">選一個重點後，這裡會出現三種改寫版本，請比較哪一種最接近你想表達的意思。</p>
+      </div>
     </section>
   </main>
+
+  <script>
+    const sampleText = document.querySelector('#sample-text').textContent;
+    const result = document.querySelector('#result');
+
+    const versions = {
+      focus: [
+        '下班後，我在車站等車時讀了一篇文章。車子進站後，我把文章存起來，上車後專心讀完。這段通勤讓我發現，只要先保留一個明確的小目標，我就比較不容易被手機上的其他事情帶走。',
+        '我原本只是想在等車時看一下文章，最後卻在上車後把它讀完。通勤途中，我練習把注意力放回正在做的事，也因此更清楚自己今天真正完成了什麼。',
+        '今天的通勤不只是從車站回家：我在等車時開始閱讀，上車後持續讀完。當我把注意力放在一件事上，原本零散的時間也能變成一次小小的完成。'
+      ],
+      city: [
+        '下班尖峰時，車站裡的人都在等車。車子進站後，我坐在窗邊，看著街上的燈一盞盞亮起。這段路讓我注意到，通勤不只是移動，也是一段觀察城市變化的時間。',
+        '我在車站等車時，看見人群跟著車次快快移動。上車後，窗外的商店和路口不斷往後退。原本普通的回家路，因為我開始觀察周圍，變得有了自己的畫面。',
+        '今天下班回家，我特別留意通勤路上的城市。從車站的人潮到窗外亮起的店家，這些小畫面讓我發現，熟悉的路線也可以寫出新的故事。'
+      ],
+      small: [
+        '今天下班後，我在等車時完成了一件小事：讀完一篇文章並記下重點。上車後，我沒有再滑開其他 App，而是把最後一段讀完。雖然只是幾分鐘，我仍然清楚知道自己完成了什麼。',
+        '我今天沒有把通勤時間全部交給手機。等車時，我開始讀文章；上車後，我完成閱讀並留下筆記。這個小目標不大，卻讓我在回家前多完成了一件想做的事。',
+        '一段通勤可以有一個小小的終點。今天我的終點是讀完文章、記下一個重點。當我完成它，這趟回家的路就不再只是匆匆經過。'
+      ]
+    };
+
+    document.querySelector('#listen-button').addEventListener('click', () => {
+      if (!('speechSynthesis' in window)) {
+        result.innerHTML = '<p class="hint">這個瀏覽器沒有提供朗讀功能，你可以直接看文字練習。</p>';
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(sampleText);
+      utterance.lang = 'zh-TW';
+      window.speechSynthesis.speak(utterance);
+      result.innerHTML = '<p class="hint">正在朗讀。聽完後，選一個你想突出的重點。</p>';
+    });
+
+    document.querySelectorAll('[data-focus]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const selected = versions[button.dataset.focus];
+        result.innerHTML = '<p><strong>三種改寫版本</strong>：比較後，想想哪一種最像你想表達的重點。</p><div class="version-list">' +
+          selected.map((text, index) => '<article class="version"><strong>版本 ' + (index + 1) + '</strong>' + text + '</article>').join('') +
+          '</div>';
+      });
+    });
+  </script>
 </body>
 </html>
