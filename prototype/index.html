@@ -191,114 +191,376 @@
       text-align: center;
     }
 
+    .flow {
+      display: grid;
+      gap: 18px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .step {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--accent-dark);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+
+    .small-hint {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+
+    textarea {
+      display: block;
+      width: 100%;
+      min-height: 180px;
+      resize: vertical;
+      padding: 16px;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      font: inherit;
+      line-height: 1.8;
+    }
+
+    textarea:focus { outline: 3px solid rgba(215, 106, 77, 0.18); }
+
+    .actions,
+    .version-grid {
+      display: grid;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .actions { grid-template-columns: 1fr 1fr; }
+
+    .primary {
+      color: #fff;
+      background: var(--accent);
+      border-color: var(--accent);
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .secondary { background: #fffaf2; }
+
+    .analysis,
+    .style-result {
+      margin-top: 20px;
+      padding: 20px;
+      background: var(--cream);
+      border-radius: 16px;
+      line-height: 1.75;
+    }
+
+    .analysis.empty { color: var(--muted); background: #faf8f3; }
+
+    .analysis-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .score {
+      color: var(--accent-dark);
+      font-size: 2rem;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .score small { color: var(--muted); font-size: 0.8rem; font-weight: 500; }
+
+    .analysis ul { margin: 10px 0 0; padding-left: 1.25rem; }
+
+    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+    .hidden { display: none; }
+
+    .version-grid { grid-template-columns: repeat(3, 1fr); }
+
+    .version {
+      display: flex;
+      flex-direction: column;
+      padding: 18px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      line-height: 1.75;
+    }
+
+    .version.selected {
+      border-color: #3e7d68;
+      box-shadow: inset 0 0 0 2px rgba(62, 125, 104, 0.16);
+    }
+
+    .version-label { display: block; margin-bottom: 8px; color: var(--accent-dark); font-weight: 800; }
+    .version p { flex: 1; margin: 0; }
+    .version button { width: 100%; margin-top: 16px; }
+    .version button.selected-button { color: #fff; background: #3e7d68; border-color: #3e7d68; }
+
+    .style-result { background: #edf5f0; }
+    .style-result strong { color: #3e7d68; }
+
+    .style-list { display: grid; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+    .style-list li::before { content: "✓"; margin-right: 8px; color: #3e7d68; font-weight: 900; }
+
+    .utility-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; align-items: center; }
+    .utility-row button { min-height: 40px; padding: 8px 12px; font-size: 0.9rem; }
+
     @media (max-width: 480px) {
       main { padding: 30px 0; }
       .progress { gap: 6px; }
       .metric { padding: 12px 5px; }
       .metric span { font-size: 1.1rem; }
+      .version-grid { grid-template-columns: 1fr; }
+      .actions { grid-template-columns: 1fr; }
+      .card-header { display: block; }
+    }
+
+    @media (min-width: 481px) and (max-width: 760px) {
+      .version-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
   <main>
-    <div class="eyebrow">PROTOTYPE 01 · 通勤時練習</div>
-    <h1>讓文章更有重點</h1>
-    <p class="intro">每天用一小段時間，讀一段文字、找出流水帳的地方，讓想法更清楚地被看見。</p>
-    <section class="card" aria-labelledby="practice-title">
-      <h2 id="practice-title">今天的 3 分鐘練習</h2>
-      <div class="progress" aria-label="今天的練習進度">
-        <div class="metric"><span id="practice-count">0 / 1</span><small>今天練了幾題</small></div>
-        <div class="metric"><span id="focus-count">0 / 1</span><small>找到文章重點</small></div>
-        <div class="metric"><span id="choice-count">0 / 1</span><small>選出喜歡版本</small></div>
-      </div>
-      <div class="practice-meta">
-        <span class="tag">看一段</span>
-        <span class="tag">聽一次</span>
-        <span class="tag">選一個重點</span>
-      </div>
+    <div class="eyebrow">PRACTICE PAGE · 5 週寫作練習</div>
+    <h1>把流水帳寫出重點</h1>
+    <p class="intro">貼上一段你寫過的文字，先看見它現在的樣子，再選一個想突出的方向。這個原形會給你建議、三種改寫，最後整理你偏好的寫法。</p>
 
-      <p class="sample" id="sample-text">今天下班後，我在車站等車，順便打開手機看了一下文章。後來車子到了，我上車找了個位置，坐下來繼續看。到家之後，我覺得今天好像做了很多事，但又說不出自己完成了什麼。</p>
+    <div class="flow">
+      <section class="card" aria-labelledby="progress-title">
+        <div class="card-header">
+          <h2 id="progress-title">今天的練習進度</h2>
+          <span class="step">通勤時可完成</span>
+        </div>
+        <div class="progress">
+          <div class="metric"><span id="practice-count">0</span><small>今天分析幾篇</small></div>
+          <div class="metric"><span id="score-value">—</span><small>最近清楚度分數</small></div>
+          <div class="metric"><span id="style-value">尚未選</span><small>偏好風格</small></div>
+        </div>
+        <p class="small-hint">分數是這個離線原形的規則估算，先用來比較自己第 1 週和第 5 週的變化。</p>
+      </section>
 
-      <div class="button-row">
-        <button class="listen-button" id="listen-button" type="button">🔊 聽這段文字</button>
-      </div>
+      <section class="card" aria-labelledby="article-title">
+        <div class="card-header">
+          <div><span class="step">01 · 先看見自己的文章</span><h2 id="article-title">貼上或改寫一段文字</h2></div>
+        </div>
+        <p class="hint">先用下面的示範開始，也可以直接換成你自己的文章。</p>
+        <label class="small-hint" for="article-input">文章內容</label>
+        <textarea id="article-input" maxlength="1200">今天下班後，我在車站等車，順便打開手機看了一下文章。後來車子到了，我上車找了個位置，坐下來繼續看。到家之後，我覺得今天好像做了很多事，但又說不出自己完成了什麼。</textarea>
+        <div class="actions">
+          <button class="primary" id="analyze-button" type="button">分析這篇文章</button>
+          <button class="secondary" id="read-article-button" type="button">🔊 聽文章</button>
+        </div>
+        <div class="analysis empty" id="analysis-panel" aria-live="polite">按下「分析這篇文章」後，這裡會出現文章現況和修改建議。</div>
+      </section>
 
-      <p class="prompt">你想讓讀者最先注意哪個重點？</p>
-      <div class="choice-grid" role="group" aria-label="選擇文章重點">
-        <button type="button" data-focus="focus">我如何重新找回專注</button>
-        <button type="button" data-focus="city">通勤時我觀察到的城市</button>
-        <button type="button" data-focus="small">我今天完成的一個小目標</button>
-      </div>
+      <section class="card" aria-labelledby="focus-title">
+        <div class="card-header">
+          <div><span class="step">02 · 先決定方向</span><h2 id="focus-title">你想讓讀者先注意什麼？</h2></div>
+        </div>
+        <p class="hint">選一個最想突出的重點，原形會依照你的選擇產生三個版本。</p>
+        <div class="choice-grid" role="group" aria-label="選擇寫作重點">
+          <button type="button" data-focus="主旨先行">一句話說清楚主旨</button>
+          <button type="button" data-focus="具體畫面">讓讀者看見具體畫面</button>
+          <button type="button" data-focus="小小改變">寫出今天完成的改變</button>
+        </div>
+        <p class="small-hint" id="focus-hint">還沒分析文章也可以先選方向；建議先完成上一步，修改會更貼近你的文字。</p>
+      </section>
 
-      <div id="result" aria-live="polite">
-        <p class="hint">選一個重點後，這裡會出現三種改寫版本，請比較哪一種最接近你想表達的意思。</p>
+      <section class="card hidden" id="versions-section" aria-labelledby="versions-title">
+        <div class="card-header">
+          <div><span class="step">03 · 比較版本</span><h2 id="versions-title">三個新版本</h2></div>
+        </div>
+        <p class="hint" id="versions-hint">比較三種寫法，找出最像你想表達的那一個。</p>
+        <div class="version-grid" id="version-grid"></div>
+      </section>
+
+      <section class="card hidden" id="style-section" aria-labelledby="style-title">
+        <div class="card-header">
+          <div><span class="step">04 · 留下你的選擇</span><h2 id="style-title">你的寫作偏好</h2></div>
+        </div>
+        <div class="style-result" id="style-result" aria-live="polite"></div>
+        <div class="actions">
+          <button class="secondary" id="read-selected-button" type="button">🔊 聽我選的版本</button>
+          <button class="primary" id="new-practice-button" type="button">再練一段</button>
+        </div>
+      </section>
+
+      <div class="utility-row">
+        <button class="secondary" id="reset-progress-button" type="button">清除本機進度</button>
+        <span class="small-hint">進度只存這台電腦的瀏覽器，不會上傳文章。</span>
       </div>
-    </section>
+    </div>
   </main>
 
   <script>
-    const sampleText = document.querySelector('#sample-text').textContent;
-    const result = document.querySelector('#result');
+    const STORAGE_KEY = 'learn-something-practice-progress-v2';
+    const DEFAULT_ARTICLE = '今天下班後，我在車站等車，順便打開手機看了一下文章。後來車子到了，我上車找了個位置，坐下來繼續看。到家之後，我覺得今天好像做了很多事，但又說不出自己完成了什麼。';
+    const state = { analyzed: false, score: null, focus: null, selectedVersion: null, selectedVersionText: '' };
+    const articleInput = document.querySelector('#article-input');
+    const analysisPanel = document.querySelector('#analysis-panel');
+    const versionsSection = document.querySelector('#versions-section');
+    const versionGrid = document.querySelector('#version-grid');
+    const styleSection = document.querySelector('#style-section');
+    const styleResult = document.querySelector('#style-result');
+    const focusHint = document.querySelector('#focus-hint');
     const practiceCount = document.querySelector('#practice-count');
-    const focusCount = document.querySelector('#focus-count');
-    const choiceCount = document.querySelector('#choice-count');
-    let hasChosenFocus = false;
-    let hasChosenVersion = false;
+    const scoreValue = document.querySelector('#score-value');
+    const styleValue = document.querySelector('#style-value');
 
-    function refreshProgress() {
-      focusCount.textContent = hasChosenFocus ? '1 / 1' : '0 / 1';
-      choiceCount.textContent = hasChosenVersion ? '1 / 1' : '0 / 1';
-      practiceCount.textContent = hasChosenVersion ? '1 / 1' : (hasChosenFocus ? '1 / 1' : '0 / 1');
+    function escapeHtml(value) {
+      return value.replace(/[&<>'"]/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[character]));
     }
 
-    const versions = {
-      focus: [
-        '下班後，我在車站等車時讀了一篇文章。車子進站後，我把文章存起來，上車後專心讀完。這段通勤讓我發現，只要先保留一個明確的小目標，我就比較不容易被手機上的其他事情帶走。',
-        '我原本只是想在等車時看一下文章，最後卻在上車後把它讀完。通勤途中，我練習把注意力放回正在做的事，也因此更清楚自己今天真正完成了什麼。',
-        '今天的通勤不只是從車站回家：我在等車時開始閱讀，上車後持續讀完。當我把注意力放在一件事上，原本零散的時間也能變成一次小小的完成。'
-      ],
-      city: [
-        '下班尖峰時，車站裡的人都在等車。車子進站後，我坐在窗邊，看著街上的燈一盞盞亮起。這段路讓我注意到，通勤不只是移動，也是一段觀察城市變化的時間。',
-        '我在車站等車時，看見人群跟著車次快快移動。上車後，窗外的商店和路口不斷往後退。原本普通的回家路，因為我開始觀察周圍，變得有了自己的畫面。',
-        '今天下班回家，我特別留意通勤路上的城市。從車站的人潮到窗外亮起的店家，這些小畫面讓我發現，熟悉的路線也可以寫出新的故事。'
-      ],
-      small: [
-        '今天下班後，我在等車時完成了一件小事：讀完一篇文章並記下重點。上車後，我沒有再滑開其他 App，而是把最後一段讀完。雖然只是幾分鐘，我仍然清楚知道自己完成了什麼。',
-        '我今天沒有把通勤時間全部交給手機。等車時，我開始讀文章；上車後，我完成閱讀並留下筆記。這個小目標不大，卻讓我在回家前多完成了一件想做的事。',
-        '一段通勤可以有一個小小的終點。今天我的終點是讀完文章、記下一個重點。當我完成它，這趟回家的路就不再只是匆匆經過。'
-      ]
-    };
+    function readProgress() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || { count: 0, lastScore: null, style: '' }; }
+      catch (error) { return { count: 0, lastScore: null, style: '' }; }
+    }
 
-    document.querySelector('#listen-button').addEventListener('click', () => {
-      if (!('speechSynthesis' in window)) {
-        result.innerHTML = '<p class="hint">這個瀏覽器沒有提供朗讀功能，你可以直接看文字練習。</p>';
-        return;
-      }
+    function saveProgress(update) {
+      const next = { ...readProgress(), ...update };
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(next)); } catch (error) { /* file:// 可能不提供儲存 */ }
+      updateProgressDisplay(next);
+    }
+
+    function updateProgressDisplay(progress = readProgress()) {
+      practiceCount.textContent = progress.count || 0;
+      scoreValue.textContent = progress.lastScore ? progress.lastScore + ' / 100' : '—';
+      styleValue.textContent = progress.style || '尚未選';
+    }
+
+    function countOccurrences(text, word) { return (text.match(new RegExp(word, 'g')) || []).length; }
+    function sentenceList(text) { return text.split(/[。！？!?\n]+/).map((sentence) => sentence.trim()).filter(Boolean); }
+
+    function analyzeText(text) {
+      const cleanText = text.replace(/\s/g, '');
+      const sentences = sentenceList(text);
+      const candidates = ['我', '今天', '文章', '通勤', '然後', '後來', '覺得', '但是', '所以', '因為', '上車', '下車', '看到'];
+      const repeated = candidates.map((word) => ({ word, count: countOccurrences(text, word) })).filter((item) => item.count >= 2).sort((a, b) => b.count - a.count);
+      const score = Math.max(45, Math.min(95, 58 + Math.min(20, sentences.length * 5) + Math.min(20, Math.round(cleanText.length / 7)) - Math.min(16, repeated.length * 3)));
+      const suggestions = [];
+      suggestions.push(sentences.length >= 3 ? '你已經有幾個事件，可以把最想留下的主旨放在第一句，讓讀者先知道方向。' : '先補一個「所以我發現……」的句子，讓事件和想法連起來。');
+      suggestions.push(repeated.length ? '這些詞出現較多：' + repeated.slice(0, 4).map((item) => item.word + '（' + item.count + ' 次）').join('、') + '。可以換詞或刪掉一次。' : '目前沒有明顯的重複詞，可以再補一個具體細節，讓文章更有畫面。');
+      suggestions.push(cleanText.length > 240 ? '這段文字偏長，試著刪掉一個不影響主旨的經過，重點會更集中。' : '篇幅適合通勤時練習；下一步選一個重點，看看三種改寫會怎麼改變方向。');
+      return { cleanText, sentences, repeated, score, suggestions };
+    }
+
+    function renderAnalysis(result) {
+      const repeatedTags = result.repeated.length ? '<div class="tag-row">' + result.repeated.slice(0, 5).map((item) => '<span class="tag">' + escapeHtml(item.word) + ' × ' + item.count + '</span>').join('') + '</div>' : '';
+      analysisPanel.classList.remove('empty');
+      analysisPanel.innerHTML = '<div class="analysis-top"><div><strong>目前看見的樣子</strong><p class="small-hint">這是原形的規則分析，之後可再接真正的 AI 評分。</p></div><div class="score">' + result.score + ' <small>/ 100</small></div></div>' +
+        '<div>文章約 <strong>' + result.cleanText.length + '</strong> 字、<strong>' + result.sentences.length + '</strong> 個句子。</div>' + repeatedTags + '<ul>' + result.suggestions.map((suggestion) => '<li>' + escapeHtml(suggestion) + '</li>').join('') + '</ul>';
+    }
+
+    function speak(text, statusTarget) {
+      if (!('speechSynthesis' in window)) { statusTarget.textContent = '這個瀏覽器沒有提供朗讀功能，但你仍可直接看文字練習。'; return; }
       window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(sampleText);
+      const utterance = new SpeechSynthesisUtterance(text);
       utterance.lang = 'zh-TW';
       window.speechSynthesis.speak(utterance);
-      result.innerHTML = '<p class="hint">正在朗讀。聽完後，選一個你想突出的重點。</p>';
+      statusTarget.textContent = '正在朗讀；聽完後再選一個想突出的方向。';
+    }
+
+    function makeVersions(text, focus) {
+      const sentences = sentenceList(text);
+      const first = sentences[0] || text.slice(0, 70);
+      const last = sentences[sentences.length - 1] || first;
+      return [
+        { label: '版本 A · 主旨先行', style: '清楚、直接', text: '我想讓讀者先理解的是「' + focus + '」。' + first + ' 這段經驗的重點，是把零碎的經過整理成一個清楚的方向。' },
+        { label: '版本 B · 畫面更具體', style: '有畫面、容易想像', text: first + ' 我把注意力放在「' + focus + '」上，也留意到當下的聲音、動作和感受。原本普通的經過，因此變成一個讀者可以跟上的畫面。' },
+        { label: '版本 C · 精簡加反思', style: '精簡、帶有反思', text: '這次我想記住的是「' + focus + '」。' + last + ' 回頭看，這段經驗讓我明白：把事件收束成一個重點，文章就不會只剩下流水帳。' }
+      ];
+    }
+
+    function showVersions() {
+      const versions = makeVersions(articleInput.value.trim(), state.focus);
+      versionsSection.classList.remove('hidden');
+      versionGrid.innerHTML = versions.map((version, index) => '<article class="version" data-version-card="' + index + '"><span class="version-label">' + version.label + '</span><p>' + escapeHtml(version.text) + '</p><p class="small-hint">寫法特徵：' + version.style + '</p><button type="button" data-version-index="' + index + '">我選這個版本</button></article>').join('');
+      document.querySelector('#versions-hint').textContent = '你選的方向是「' + state.focus + '」。比較三種寫法後，選一個最接近你想表達的版本。';
+      versionsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function showStyleResult(version) {
+      styleSection.classList.remove('hidden');
+      styleResult.innerHTML = '<strong>我先幫你整理成：「' + version.style + '」</strong><p>你這次選了「' + version.label + '」，代表目前可以先練習把文章往這個方向推進。</p><ul class="style-list"><li>下一次先在第一句說出文章想留下的重點。</li><li>保留一個具體畫面，再刪掉不影響主旨的經過。</li><li>寫完後問自己：讀者看完能不能說出我想表達什麼？</li></ul>';
+      styleValue.textContent = version.style;
+      saveProgress({ style: version.style });
+      styleSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    document.querySelector('#analyze-button').addEventListener('click', () => {
+      const text = articleInput.value.trim();
+      if (!text) { analysisPanel.className = 'analysis'; analysisPanel.innerHTML = '<strong>先貼上一段文章。</strong><p class="small-hint">直接輸入一兩句就能開始。</p>'; articleInput.focus(); return; }
+      const result = analyzeText(text);
+      state.analyzed = true;
+      state.score = result.score;
+      renderAnalysis(result);
+      const progress = readProgress();
+      saveProgress({ count: (progress.count || 0) + 1, lastScore: result.score });
+      focusHint.textContent = '分析完成了。現在選一個你最想突出的方向。';
     });
+
+    document.querySelector('#read-article-button').addEventListener('click', () => speak(articleInput.value.trim() || DEFAULT_ARTICLE, analysisPanel));
 
     document.querySelectorAll('[data-focus]').forEach((button) => {
       button.addEventListener('click', () => {
-        hasChosenFocus = true;
-        refreshProgress();
-        const selected = versions[button.dataset.focus];
-        result.innerHTML = '<p><strong>三種改寫版本</strong>：比較後，想想哪一種最像你想表達的重點。</p><div class="version-list">' +
-          selected.map((text, index) => '<article class="version"><strong>版本 ' + (index + 1) + '</strong>' + text + '<button class="choose-button" type="button" data-version="' + (index + 1) + '">我選這個版本</button></article>').join('') +
-          '</div>';
+        state.focus = button.dataset.focus;
+        document.querySelectorAll('[data-focus]').forEach((choice) => choice.setAttribute('aria-pressed', choice === button ? 'true' : 'false'));
+        showVersions();
       });
     });
 
-    result.addEventListener('click', (event) => {
-      if (!event.target.matches('[data-version]')) return;
-      hasChosenVersion = true;
-      refreshProgress();
-      event.target.textContent = '已記錄：我選這個版本';
-      event.target.setAttribute('aria-pressed', 'true');
+    versionGrid.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-version-index]');
+      if (!button) return;
+      const card = button.closest('[data-version-card]');
+      document.querySelectorAll('[data-version-card]').forEach((item) => item.classList.remove('selected'));
+      document.querySelectorAll('[data-version-index]').forEach((item) => item.classList.remove('selected-button'));
+      card.classList.add('selected');
+      button.classList.add('selected-button');
+      button.textContent = '已記錄這個版本';
+      const versions = makeVersions(articleInput.value.trim(), state.focus);
+      state.selectedVersion = Number(button.dataset.versionIndex);
+      state.selectedVersionText = versions[state.selectedVersion].text;
+      showStyleResult(versions[state.selectedVersion]);
     });
+
+    document.querySelector('#read-selected-button').addEventListener('click', () => speak(state.selectedVersionText, styleResult));
+
+    document.querySelector('#new-practice-button').addEventListener('click', () => {
+      state.analyzed = false; state.score = null; state.focus = null; state.selectedVersion = null; state.selectedVersionText = '';
+      articleInput.value = '';
+      analysisPanel.className = 'analysis empty';
+      analysisPanel.textContent = '貼上下一段文章後，按下「分析這篇文章」開始。';
+      versionsSection.classList.add('hidden'); styleSection.classList.add('hidden');
+      document.querySelectorAll('[data-focus]').forEach((choice) => choice.setAttribute('aria-pressed', 'false'));
+      focusHint.textContent = '還沒分析文章也可以先選方向；建議先完成上一步，修改會更貼近你的文字。';
+      articleInput.focus(); window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.querySelector('#reset-progress-button').addEventListener('click', () => {
+      try { localStorage.removeItem(STORAGE_KEY); } catch (error) { /* file:// 可能不提供儲存 */ }
+      updateProgressDisplay({ count: 0, lastScore: null, style: '' });
+      analysisPanel.className = 'analysis empty';
+      analysisPanel.textContent = '本機進度已清除；按下「分析這篇文章」重新開始。';
+    });
+
+    updateProgressDisplay();
   </script>
 </body>
 </html>
